@@ -6,22 +6,36 @@ readme = "README.md"
 authors = [
     {name = "Vineet Tiruvadi", email = "virati@gmail.com"}
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.11"
+license = "MIT"
+keywords = ["lie derivative", "lie bracket", "control theory", "autograd", "jax", "koopman"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Intended Audience :: Science/Research",
+]
 dependencies = [
     "autograd>=1.7.0",
-    "numpy>=1.26.0",
-    "scipy>=1.11.0",
-    "matplotlib>=3.8.0",
-    "networkx>=3.2.0",
-    "pyvista>=0.43.0",
-    "sympy>=1.12",
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "sympy>=1.13",
 ]
 
 [project.optional-dependencies]
+jax = ["jax>=0.4.30"]
+viz = [
+    "matplotlib>=3.8",
+    "networkx>=3.2",
+    "pyvista>=0.43",
+]
+
+[project.urls]
+Repository = "https://github.com/virati/autoLie"
+
+[dependency-groups]
 dev = [
-    "ruff>=0.3.0",
-    "pytest>=8.0.0",
-    "ipython>=8.20.0",
+    "pytest>=8.0",
+    "ruff>=0.6",
 ]
 
 [build-system]
@@ -33,7 +47,7 @@ packages = ["src/autolie"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [
@@ -51,3 +65,7 @@ ignore = [
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Output seems independent of input:UserWarning"]

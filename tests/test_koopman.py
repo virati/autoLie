@@ -28,7 +28,7 @@ def test_eigenfunctions_satisfy_the_eigen_equation():
     K = gedmd(f, psi, rng.normal(size=(40, 2)))
     for i, lam in enumerate(K.eigenvalues):
         phi = K.eigenfunction(i)
-        phi_op = operable(lambda x, a, phi=phi: anp.dot(psi(x, a), K.eigenvectors[:, i].real))
+        phi_op = operable(lambda x, a, i=i: anp.dot(psi(x, a), K.eigenvectors[:, i].real))
         for p in rng.normal(size=(5, 2)):
             assert L_d(phi_op, f)(p, None) == pytest.approx(lam.real * phi(p).real, abs=1e-10)
 
@@ -98,6 +98,6 @@ def test_bilinear_lift_reproduces_the_controlled_system():
     x0, ts = onp.array([0.6, -0.2]), onp.linspace(0, 3, 7)
     for u in [0.4, lambda t: onp.array([onp.sin(2 * t)])]:
         uf = u if callable(u) else (lambda t, u=u: onp.array([u]))
-        true = solve_ivp(lambda t, x: onp.asarray(f(x, None)) + onp.asarray(g(x, None)) * uf(t)[0],
+        true = solve_ivp(lambda t, x, uf=uf: onp.asarray(f(x, None)) + onp.asarray(g(x, None)) * uf(t)[0],
                          (0, 3), x0, t_eval=ts, rtol=1e-11, atol=1e-12).y.T
         assert lift.simulate(x0, u, ts) == pytest.approx(true, abs=1e-6)

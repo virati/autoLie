@@ -160,7 +160,7 @@ def vector_relative_degree(f, gs, hs, x, args=None, max_order=None, tol=1e-9):
 
 def decoupling_matrix(f, gs, hs, rs, x, args=None):
     """A(x)[i, j] = L_gj L_f^(r_i - 1) h_i, the map from inputs to the r_i-th output derivatives."""
-    return np.array([[_lgf(f, gj, h, r - 1)(x, args) for gj in gs] for h, r in zip(hs, rs)])
+    return np.array([[_lgf(f, gj, h, r - 1)(x, args) for gj in gs] for h, r in zip(hs, rs, strict=True)])
 
 
 def mimo_linearizing_control(f, gs, hs, rs):
@@ -173,7 +173,7 @@ def mimo_linearizing_control(f, gs, hs, rs):
     """
     if len(gs) != len(hs):
         raise ValueError("decoupling needs as many outputs as inputs")
-    drift = [L_d(h, f, order=r) for h, r in zip(hs, rs)]
+    drift = [L_d(h, f, order=r) for h, r in zip(hs, rs, strict=True)]
 
     def u(x, v, args=None):
         A = decoupling_matrix(f, gs, hs, rs, x, args)

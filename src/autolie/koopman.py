@@ -148,7 +148,7 @@ class BilinearLift:
 
     def field(self, z, u):
         """dz/dt for lifted state z under input vector u."""
-        M = self.A + sum(uj * Bj for uj, Bj in zip(onp.atleast_1d(u), self.B))
+        M = self.A + sum(uj * Bj for uj, Bj in zip(onp.atleast_1d(u), self.B, strict=True))
         return z @ M
 
     def simulate(self, x0, u, t):
@@ -164,7 +164,7 @@ class BilinearLift:
         z0 = self.lift(x0)
         ts = onp.asarray(t, dtype=float)
         if not callable(u):
-            M = self.A + sum(uj * Bj for uj, Bj in zip(onp.atleast_1d(u), self.B))
+            M = self.A + sum(uj * Bj for uj, Bj in zip(onp.atleast_1d(u), self.B, strict=True))
             Z = onp.array([z0 @ expm(M * ti) for ti in ts])
         else:
             sol = solve_ivp(lambda ti, z: self.field(z, u(ti)), (ts[0], ts[-1]), z0,
