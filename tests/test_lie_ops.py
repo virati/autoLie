@@ -26,7 +26,7 @@ def scalar(expr):
 
 
 def sym_lie(h, f):
-    return sum(sym.diff(h, xi) * fi for xi, fi in zip(X, f))
+    return sum(sym.diff(h, xi) * fi for xi, fi in zip(X, f, strict=True))
 
 
 def sym_bracket(f, g, coords):
@@ -36,7 +36,7 @@ def sym_bracket(f, g, coords):
 
 
 def at(expr, p):
-    return float(expr.subs(dict(zip(X, p))))
+    return float(expr.subs(dict(zip(X, p, strict=True))))
 
 
 x, y, z = X

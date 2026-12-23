@@ -8,30 +8,21 @@ virati@gmail.com
 """
 
 import autograd.numpy as np
-import autograd.numpy.random as npr
-from autograd.test_util import check_grads
-from autograd import grad
-from autograd import elementwise_grad as egrad
 from autograd import jacobian as jcb
-from functools import reduce
 
-from autolie.dyn_lib import *
-from autolie.op_plus import *
-
-import pdb
-
-npr.seed(1)
+from autolie.dyn_lib import *  # noqa: F403  (kept: old scripts import the example fields from here)
+from autolie.op_plus import operable
 
 
 # The Lie Magic goes here!
-def L_bracket(f, g, args=[]):
+def L_bracket(f, g, args=None):
     cf = np.dot(operable(jcb(f, 0)), g)
     cb = np.dot(operable(jcb(g, 0)), f)
     # cf = df_h(f,g)
     # cb = df_h(g,f)
     # print(c(np.array([1.,1.,1.])))
     # print(cinv(np.array([1.,1.,1.])))
-    if args == []:
+    if not args:
         return cf, cb
     else:
         # The products above are broadcast elementwise, J[i, j] * v[j]; the
